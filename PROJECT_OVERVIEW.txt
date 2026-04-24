@@ -1,0 +1,124 @@
+================================================================================
+                        VISUAL STUDIO CODE — PROJECT OVERVIEW
+================================================================================
+
+DESCRIPTION
+-----------
+Visual Studio Code (VS Code) is an open-source code editor built on a layered
+architecture using TypeScript, web APIs, and Electron. It combines web
+technologies with native app capabilities to deliver a powerful, cross-platform
+development environment.
+
+--------------------------------------------------------------------------------
+REPOSITORY STRUCTURE
+--------------------------------------------------------------------------------
+
+  src/          Main TypeScript source code
+                  Unit tests live in src/vs/*/test/ folders
+  build/        Build scripts and CI/CD tooling
+  extensions/   Built-in extensions that ship with VS Code
+  test/         Integration tests and test infrastructure
+  scripts/      Development and build helper scripts
+  resources/    Static assets (icons, themes, etc.)
+  out/          Compiled JavaScript output (generated during build)
+
+--------------------------------------------------------------------------------
+CORE ARCHITECTURE  (src/ folder)
+--------------------------------------------------------------------------------
+
+  src/vs/base/         Foundation utilities and cross-platform abstractions
+  src/vs/platform/     Platform services and dependency injection infrastructure
+  src/vs/editor/       Text editor — language services, syntax highlighting,
+                         and editing features
+  src/vs/workbench/    Main application workbench (web + desktop)
+    workbench/browser/   Core workbench UI components (parts, layout, actions)
+    workbench/services/  Service implementations
+    workbench/contrib/   Feature contributions (git, debug, search, terminal…)
+    workbench/api/       Extension host and VS Code API implementation
+  src/vs/code/         Electron main-process specific implementation
+  src/vs/server/       Server-specific implementation
+
+--------------------------------------------------------------------------------
+ARCHITECTURAL PRINCIPLES
+--------------------------------------------------------------------------------
+
+  • Layered architecture   — base → platform → editor → workbench
+  • Dependency injection   — services injected via constructor parameters
+                             (non-service params must follow service params)
+  • Contribution model     — features contribute to registries & extension points
+  • Cross-platform compat  — abstractions isolate platform-specific code
+
+--------------------------------------------------------------------------------
+BUILT-IN EXTENSIONS  (extensions/ folder)
+--------------------------------------------------------------------------------
+
+  Language support    typescript-language-features/, html-language-features/,
+                      css-language-features/, and more
+  Core features       git/, debug-auto-launch/, emmet/,
+                      markdown-language-features/
+  Themes              theme-* folders for default color themes
+  Dev tools           extension-editing/, vscode-api-tests/
+
+  Each extension follows the standard VS Code extension structure:
+    package.json, TypeScript sources, and contribution points.
+
+--------------------------------------------------------------------------------
+TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+
+  Language        TypeScript
+  Runtime         Electron (desktop), Browser (web), Node.js (server)
+  Build System    Gulp-based build pipeline
+  Test Runners    Mocha (unit & integration)
+  Module System   AMD / ESM hybrid
+
+--------------------------------------------------------------------------------
+CODING GUIDELINES (SUMMARY)
+--------------------------------------------------------------------------------
+
+  Indentation       Tabs (not spaces)
+  Naming            PascalCase for types/enums; camelCase for functions,
+                    methods, properties, and local variables
+  Strings           Double quotes for user-facing (localizable) strings;
+                    single quotes elsewhere. All UI strings must go through
+                    the vs/nls localization module.
+  Comments          JSDoc style for functions, interfaces, enums, and classes
+  UI Labels         Title-Case; do not capitalize prepositions ≤ 4 letters
+                    unless first/last word
+  Arrow functions   Preferred over anonymous function expressions
+  Async code        Prefer async/await over .then() chains
+  Copyright         All files must include the Microsoft copyright header
+  Disposables       Always register immediately via DisposableStore,
+                    MutableDisposable, or DisposableMap
+
+--------------------------------------------------------------------------------
+VALIDATION STEPS
+--------------------------------------------------------------------------------
+
+  1. TypeScript compilation
+       Monitor the "VS Code - Build" watch task for real-time errors.
+       Never declare work complete while compilation errors exist.
+
+  2. Unit tests
+       scripts/test.sh  (scripts\test.bat on Windows)
+       Add --grep <pattern> to filter tests.
+
+  3. Integration tests
+       scripts/test-integration.sh  (scripts\test-integration.bat on Windows)
+       Integration tests end with .integrationTest.ts or live in /extensions/.
+
+  4. Layer check
+       npm run valid-layers-check
+
+--------------------------------------------------------------------------------
+FINDING CODE
+--------------------------------------------------------------------------------
+
+  1. Semantic / file search for general concepts
+  2. Grep for exact strings, error messages, or specific function names
+  3. Follow imports to trace dependencies
+  4. Check test files — they reveal usage patterns and expected behaviour
+
+================================================================================
+                              END OF OVERVIEW
+================================================================================
